@@ -112,7 +112,8 @@ struct
     ;;
 
     let of_string_with_delimiter str =
-      I.of_string (String.filter str ~f:(fun c -> not (Char.equal c '_')))
+      Option.try_with (fun () ->
+        I.of_string (String.filter str ~f:(fun c -> not (Char.equal c '_'))))
     ;;
 
     let of_string str =
@@ -123,8 +124,16 @@ struct
       then (
         match result with
         | None -> invalid str
-        | Some (Neg body) -> I.neg (of_string_with_delimiter body)
-        | Some (Pos body) -> of_string_with_delimiter body)
+        | Some (Neg body) ->
+          (match of_string_with_delimiter body with
+           | None -> invalid str
+           | Some v ->
+             let v = I.neg v in
+             if I.( < ) I.zero v then invalid str else v)
+        | Some (Pos body) ->
+          (match of_string_with_delimiter body with
+           | None -> invalid str
+           | Some v -> if I.( < ) v I.zero then invalid str else v))
       else invalid str
     ;;
   end

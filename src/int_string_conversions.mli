@@ -23,7 +23,7 @@ module Make (I : sig
 end
 
 (** in the output, [to_string], [of_string], [sexp_of_t], and [t_of_sexp] convert between
-    [t] and signed hexadecimal with an optional "0x" or "0X" prefix. *)
+    [t] and signed hexadecimal with a "0x" or "0X" prefix. *)
 module Make_hex (I : sig
     type t [@@deriving compare, hash]
 
