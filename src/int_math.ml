@@ -139,7 +139,7 @@ module Make (X : Make_arg) = struct
   ;;
 
   let round_towards_zero i ~to_multiple_of =
-    if i = zero
+    if i = zero && to_multiple_of > zero
     then zero
     else if i > zero
     then round_down i ~to_multiple_of
