@@ -231,8 +231,8 @@ module type String = sig
     (** [matches pat str] returns true if [str] matches [pat] *)
     val matches : t -> string -> bool
 
-    (** [pos < 0] or [pos >= length string] result in no match (hence [index] returns
-        [None] and [index_exn] raises). *)
+    (** [pos < 0] or [pos > length string - length (pattern t)] result in no match (hence
+        [index] returns [None] and [index_exn] raises). *)
     val index : ?pos:int -> t -> in_:string -> int option
 
     val index_exn : ?pos:int -> t -> in_:string -> int
@@ -289,9 +289,9 @@ module type String = sig
 
   (** Substring search and replace convenience functions. They call
       [Search_pattern.create] and then forget the preprocessed pattern when the search is
-      complete. [pos < 0] or [pos >= length t] result in no match (hence [substr_index]
-      returns [None] and [substr_index_exn] raises). [may_overlap] indicates whether to
-      report overlapping matches, see [Search_pattern.index_all]. *)
+      complete. [pos < 0] or [pos > length t - length pattern] result in no match (hence
+      [substr_index] returns [None] and [substr_index_exn] raises). [may_overlap]
+      indicates whether to report overlapping matches, see [Search_pattern.index_all]. *)
   val substr_index : ?pos:int -> t -> pattern:t -> int option
 
   val substr_index_exn : ?pos:int -> t -> pattern:t -> int
