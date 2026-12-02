@@ -1010,7 +1010,7 @@ module Tree0 = struct
       then (
         match f (Some d) with
         | None -> Empty
-        | Some d' -> Leaf { key = v; data = d' })
+        | Some d' -> Leaf { key; data = d' })
       else if c < 0
       then (
         let l' = change Empty key ~f ~compare_key in
@@ -1046,7 +1046,7 @@ module Tree0 = struct
       then (
         match f (This d) with
         | Null -> Empty
-        | This d' -> Leaf { key = v; data = d' })
+        | This d' -> Leaf { key; data = d' })
       else if c < 0
       then (
         let l' = change_or_null Empty key ~f ~compare_key in
