@@ -895,8 +895,11 @@ let concat_lines =
     match lines with
     | [] -> sum
     | line :: lines ->
-      let sum = sum + String.length line + newline_len in
-      line_lengths ~lines ~newline_len ~sum
+      let new_sum = sum + String.length line + newline_len in
+      (* Like [String.concat], detect overflow of the total length, which is possible on
+         platforms with 31- or 32-bit ints. *)
+      if new_sum < sum then invalid_arg "String.concat_lines";
+      line_lengths ~lines ~newline_len ~sum:new_sum
   in
   let rec write_lines ~buf ~lines ~crlf ~pos =
     match lines with
