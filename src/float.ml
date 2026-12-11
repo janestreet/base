@@ -934,6 +934,15 @@ let round_gen x ~how =
         let dd = sd - to_int (round_up (log10 (abs x))) in
         sd, dd
       | `decimal_digits dd ->
+        (* [abs (log10 (abs x)) < 400] for finite non-zero [x], so clamping [dd] does not
+           change the result, but keeps [sd] from overflowing. *)
+        let dd =
+          if Int_replace_polymorphic_compare.( > ) dd 400
+          then 400
+          else if Int_replace_polymorphic_compare.( < ) dd (-400)
+          then -400
+          else dd
+        in
         let sd = dd + to_int (round_up (log10 (abs x))) in
         sd, dd
     in
